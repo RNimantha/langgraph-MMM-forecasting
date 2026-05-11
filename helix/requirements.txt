@@ -1,0 +1,35 @@
+# Core LangGraph & LangChain
+langchain>=0.1.19
+langgraph>=0.0.61
+
+# API Framework
+fastapi>=0.110.0
+uvicorn>=0.23.0
+
+# Data Validation
+pydantic>=2.5.0
+
+# Data Processing
+pandas>=2.1.0
+numpy>=1.25.0
+statsmodels>=0.14.0
+python-dateutil>=2.8.2
+
+# Caching & Persistence
+redis>=5.0.0
+hiredis>=2.3.0
+
+# Visualization
+plotly>=5.18.0
+kaleido>=0.2.1
+
+# Optional: Efficient storage
+pyarrow>=14.0.0
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+
+# Optional MMM Libraries (install separately if needed)
+# lightweight-mmm  # Google's Meridian (requires: jax, numpyro, tensorflow, immutabledict, absl-py)
+# robyn  # Meta's Robyn (if available)
