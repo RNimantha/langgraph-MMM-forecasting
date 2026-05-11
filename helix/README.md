@@ -1,4 +1,4 @@
-# Helix Forecasting PoC - Enterprise Structure
+# Forecasting and MMM PoC - Enterprise Structure
 
 Production-grade forecasting and Marketing Mix Modeling with LangGraph orchestration.
 
@@ -74,11 +74,11 @@ curl -X POST "http://localhost:8080/train" \
 helix/
 ├── src/main/app/              # Main application
 │   ├── auth/                  # Authentication (placeholder)
-│   ├── config/                # Configuration management
+│   ├── config/                # Runtime settings
 │   │   └── settings.py       # Pydantic settings
 │   ├── controller/            # REST API controllers
 │   │   ├── controller_main.py # Main API endpoints
-│   │   └── api/              # Additional routes (MMM, etc.)
+│   │   └── controller_v1.py   # Legacy-compatible API variant
 │   ├── dao/                   # Data Access Objects
 │   │   ├── data_loader.py    # Data loading utilities
 │   │   └── data/             # Data files and loaders
@@ -90,7 +90,7 @@ helix/
 │   │   ├── forecast_service_v1.py
 │   │   ├── router_service.py
 │   │   └── ...
-│   ├── langgraph/             # LangGraph orchestration
+│   ├── graphs_orchestration/  # LangGraph orchestration
 │   │   ├── nodes/            # Graph implementations
 │   │   │   ├── chat_graph.py       # Main orchestration
 │   │   │   ├── ml_ds_graph.py      # ML/DS execution (MMM)
@@ -106,11 +106,6 @@ helix/
 │   │   └── cache_keys.py
 │   └── main.py               # Application entrypoint
 │
-├── src/main/resources/        # Configuration files
-│   ├── dev/config.json       # Development config
-│   ├── qa/config.json        # QA config
-│   └── prod/config.json      # Production config
-│
 ├── requirements.txt           # Python dependencies
 ├── run.sh                     # Startup script
 ├── CLAUDE.md                  # Development guidelines
@@ -123,20 +118,20 @@ helix/
 
 ### **Four Graphs**:
 
-1. **Chat Graph** (`langgraph/nodes/chat_graph.py`)
+1. **Chat Graph** (`graphs_orchestration/nodes/chat_graph.py`)
    - Main orchestration
    - Routes to forecast or ML/DS
    - Invokes visualization
 
-2. **ML/DS Graph** (`langgraph/nodes/ml_ds_graph.py`)
+2. **ML/DS Graph** (`graphs_orchestration/nodes/ml_ds_graph.py`)
    - Executes MMM models (Meridian/Robyn)
    - 5 nodes: load → execute → compute → validate → format
 
-3. **Visualization Graph** (`langgraph/nodes/viz_graph.py`)
+3. **Visualization Graph** (`graphs_orchestration/nodes/viz_graph.py`)
    - Generates Plotly charts
    - 4 nodes: prepare → generate → chart_data → validate
 
-4. **Training Graph** (`langgraph/nodes/training_graph.py`)
+4. **Training Graph** (`graphs_orchestration/nodes/training_graph.py`)
    - Model training orchestration
    - 5 nodes: validate → load → train → save → validate
 

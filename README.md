@@ -1,6 +1,6 @@
-# Langgraph POC - Helix Forecasting
+# LangGraph Forecasting and MMM PoC
 
-This repository contains the Helix Forecasting proof-of-concept with enterprise-grade structure.
+This repository contains a graph-based forecasting and marketing mix modeling proof-of-concept with an enterprise-style project structure.
 
 ---
 
@@ -17,11 +17,10 @@ Langgraph/
 │   │   ├── dao/             # Data access
 │   │   ├── models/          # Domain & ML models
 │   │   ├── service/         # Business logic
-│   │   ├── langgraph/       # LangGraph orchestration
+│   │   ├── graphs_orchestration/  # LangGraph orchestration
 │   │   │   ├── nodes/      # Graph implementations
 │   │   │   └── tools/      # Tools & contracts
 │   │   └── utils/          # Utilities
-│   ├── src/main/resources/  # Config (dev/qa/prod)
 │   ├── run.sh              # Startup script
 │   ├── requirements.txt
 │   ├── CLAUDE.md           # Dev guidelines
@@ -38,7 +37,7 @@ Langgraph/
 
 ## 🚀 Quick Start
 
-### **Navigate to helix/**:
+### **Navigate to the main app directory**:
 ```bash
 cd helix
 ```
@@ -62,15 +61,15 @@ Server starts at http://localhost:8080
 
 ## 📊 What's in Each Folder
 
-### **helix/** - Main Application
-The production-ready enterprise structure with:
+### **Main Application (`helix/`)**
+The primary application code includes:
 - ✅ Multi-graph architecture (Chat, ML/DS, Viz, Training)
 - ✅ Training support (via API and middleware)
 - ✅ MMM integration (Marketing Mix Modeling)
 - ✅ Environment-based configuration
 - ✅ Clean layer separation
 
-**Use this for all development!**
+**Use this directory for development.**
 
 ### **test/** - Legacy/Reference
 Contains the original code structure for reference:
@@ -85,7 +84,7 @@ Contains the original code structure for reference:
 
 ## 🎯 Running the Application
 
-All commands should be run from the `helix/` directory:
+All commands should be run from the main app directory:
 
 ```bash
 cd helix
@@ -104,7 +103,7 @@ APP_MODE=middleware TRAIN_MODEL=meridian TRAIN_SERIES_ID=product_b_weekly TRAIN_
 
 ## 📚 Documentation
 
-- **helix/README.md** - Detailed project documentation
+- **helix/README.md** - Detailed application documentation
 - **helix/CLAUDE.md** - Development guidelines
 - **helix/MIGRATION_GUIDE.md** - Migration details
 - **test/MD/** - Legacy documentation
@@ -125,16 +124,16 @@ helix/src/main/app/controller/
 
 ### **LangGraph nodes**: 
 ```
-helix/src/main/app/langgraph/nodes/
+helix/src/main/app/graphs_orchestration/nodes/
 ```
 
-See **helix/CLAUDE.md** for detailed development guidelines.
+See **helix/CLAUDE.md** for development guidelines.
 
 ---
 
 ## ✨ Summary
 
-- **helix/** = Production code (use this!)
+- **helix/** = Main application code
 - **test/** = Legacy code (reference only)
 
 **Start here**: `cd helix && ./run.sh` 🚀
